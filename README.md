@@ -1,7 +1,7 @@
 # module_hdc1080
 
 Модуль датчика температуры и влажности HDC1080 для прошивки
-[avr-fota](https://github.com/Arcanum753/avr-fota).
+[EspModular-Core](https://github.com/Arcanum753/EspModular-Core).
 
 ## Description
 
