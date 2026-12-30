@@ -6,7 +6,7 @@
 Датчик HDC1080 (I2C): температура и относительная влажность. Публикует на ресурсную шину
 `core_state` только доступность и значения; веб-страница и терминал — только просмотр.
 
-- **Репозиторий:** https://github.com/Arcanum753/HDC1080
+- **Репозиторий:** https://github.com/Arcanum753/module_hdc1080
 - **Папка:** `src/module_hdc1080/`
 - **Флаг активации:** `MODULE_HDC1080` (генерируется в `src/modules_defines.h` из `src_filter`)
 - **Registry:** `object=module_hdc1080`, `define=MODULE_HDC1080`, `namespace=hdc1080`,
