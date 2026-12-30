@@ -1,44 +1,49 @@
 # module_hdc1080
 
-Модуль датчика температуры и влажности HDC1080 для прошивки
-[EspModular-Core](https://github.com/Arcanum753/EspModular-Core).
-
-## Description
-
-**RU.** Опциональный модуль HDC1080 (I2C): температура и относительная влажность.
-Публикует на ресурсную шину `core_state` доступность и значения, показывает их на
-веб-странице и в последовательном терминале. Также служит источником компенсации t/RH
-для `module_ccs811`. Настроек нет.
-
-**EN.** Optional HDC1080 module (I2C): temperature and relative humidity. Publishes
-availability and readings to the `core_state` resource bus and exposes them via a web page
-and the serial terminal. Also provides t/RH compensation data for `module_ccs811`.
-No settings.
+Опциональный модуль датчика температуры и влажности HDC1080 (I2C) для [EspModular-Core](https://github.com/Arcanum753/EspModular-Core).
+/ Optional HDC1080 temperature and humidity sensor module (I2C) for EspModular-Core.
 
 ## Features
 
-- I2C address `0x40`; manufacturer id `0x5449`, device id family `0x10xx`
-  (`0x1000`, clone `0x1050`).
+- I2C address `0x40`; manufacturer ID `0x5449`, device ID family `0x10xx` (`0x1000`, clone `0x1050`).
 - Separate temperature and humidity measurements (14-bit), heater off.
-- Read-only resources: `hdc1080.available`, `hdc1080.temperature`, `hdc1080.humidity`.
-- Web page `hdc1080.html` with 1-second refresh; terminal command `hdc`.
+- Publishes availability and readings to the `core_state` resource bus; web page and terminal are read-only.
+- Also provides t/RH compensation data for `module_ccs811`.
 - Hot-plug: re-detected on the next poll after a failure.
-- No config file.
+- Web page `hdc1080.html` with 1-second refresh; terminal command `hdc`.
+- Default I2C pins: ESP32 SDA=21/SCL=22, ESP8266 SDA=4/SCL=5.
+- Platforms: ESP8266 and ESP32 (ESP32 tested); no config file.
 
-## Resources
+## Resources (`core_state`)
 
 | Resource | Type | Description |
 |---|---|---|
-| `hdc1080.available` | BOOL ro | sensor found, measurement successful |
-| `hdc1080.temperature` | F32 ro | temperature, °C |
-| `hdc1080.humidity` | F32 ro | relative humidity, %RH |
+| `hdc1080.available` | BOOL, ro | Sensor found and measurement successful |
+| `hdc1080.temperature` | F32, ro | Temperature, °C |
+| `hdc1080.humidity` | F32, ro | Relative humidity, %RH |
 
-## Web and terminal
+## Configuration
 
-- `GET /hdc1080/info` — state, address, IDs, readings (CVT).
-- `GET /hdc1080/read` — readings only (polled every second).
+No config file.
+
+## Web & Terminal
+
+Web page: `hdc1080.html` (`web/_menu.html`), readings refresh every second.
+
+HTTP endpoints:
+
+- `GET /hdc1080/info` — state, address, IDs and readings (CVT);
+- `GET /hdc1080/read` — readings only (polled every second);
 - `GET /hdc1080/ver` — module version.
-- `hdc`, `hdc show`, `hdc help`.
+
+Terminal command `hdc` (`hdc help`): `hdc show` — state, address, ID, temperature and humidity.
+
+## Installation
+
+1. Clone this repository into `src/module_hdc1080` (or run `python python/fetch_modules.py --env esp32-i2c-mapper`).
+2. Add `+<module_hdc1080/>` to the target env `src_filter`.
+3. Add `src/module_hdc1080/module_hdc1080.ini` to `extra_configs` in `platformio.ini`.
+4. Build the env; the module is registered via `[registry]`.
 
 ## Macro example
 
@@ -50,13 +55,6 @@ end)
 
 Ready-to-use cron examples: `module_macros/web/macros/sensors_15s.lua`,
 `sensors_30s.lua`, `sensors_1m.lua`, `sensors_5m.lua`.
-
-## Installation
-
-1. Clone this repository into `src/module_hdc1080`.
-2. Add `+<module_hdc1080/>` to the target env `src_filter`.
-3. Add `src/module_hdc1080/module_hdc1080.ini` to `extra_configs`.
-4. Build the env; the module is registered via `[registry]`.
 
 ## Tested
 
@@ -70,4 +68,4 @@ Ready-to-use cron examples: `module_macros/web/macros/sensors_15s.lua`,
 
 ## Documentation
 
-See `AGENTS.md` for architecture, requirements and limitations.
+See [`AGENTS.md`](AGENTS.md) for architecture, requirements and limitations.
